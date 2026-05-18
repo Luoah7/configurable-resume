@@ -1,0 +1,19 @@
+{
+  "name": "configurable-resume-portfolio",
+  "version": "1.0.0",
+  "private": false,
+  "description": "A configurable static portfolio and A4 resume template.",
+  "scripts": {
+    "dev": "python3 -m http.server 3000 --directory src",
+    "build": "node scripts/build.mjs",
+    "preview": "python3 -m http.server 3000 --directory dist"
+  },
+  "keywords": [
+    "resume",
+    "portfolio",
+    "static-site",
+    "configurable",
+    "tailwind"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,134 @@
+:root {
+  --bg: #f7fbff;
+  --panel: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.58));
+  --line: rgba(86, 123, 164, 0.18);
+  --text: #122131;
+  --muted: #5d7188;
+  --ocean: #5f7fa6;
+  --cyan: #90d7ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(144, 215, 255, 0.28), transparent 24%),
+    radial-gradient(circle at top right, rgba(177, 203, 255, 0.16), transparent 20%),
+    linear-gradient(180deg, #fcfeff 0%, #f3f9ff 48%, #edf5fc 100%);
+  font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(91, 122, 157, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91, 122, 157, 0.04) 1px, transparent 1px);
+  background-size: 78px 78px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.28), transparent 82%);
+}
+
+.font-serif {
+  font-family: "Cormorant Garamond", "Noto Serif SC", Songti SC, serif;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 26px 68px rgba(61, 98, 141, 0.10);
+}
+
+.section-mark {
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 1.5rem;
+  border-left: 1px solid rgba(95, 127, 166, 0.22);
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -0.4rem;
+  top: 0.4rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  background: var(--ocean);
+  box-shadow: 0 0 0 4px rgba(144, 215, 255, 0.18);
+}
+
+.print-body {
+  background: #e8edf3;
+  font-family: Inter, "Noto Sans SC", sans-serif;
+}
+
+.print-sheet {
+  max-width: 920px;
+  margin: 32px auto;
+  background: #fff;
+  color: #162033;
+  box-shadow: 0 24px 80px rgba(31, 47, 70, 0.14);
+}
+
+.section-title {
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0.6cm 1.5cm;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 9.5pt;
+    line-height: 1.38;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet {
+    max-width: none;
+    margin: 0;
+    box-shadow: none;
+  }
+
+  .print-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .section-title {
+    margin-top: 0.18cm !important;
+    margin-bottom: 0.12cm !important;
+    padding-bottom: 0.04cm !important;
+    border-bottom: 1px solid #000 !important;
+  }
+
+  .skill-card {
+    padding: 0.08cm !important;
+  }
+}
